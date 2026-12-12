@@ -1,0 +1,18 @@
+# Secrets: never commit API keys
+.env
+.env.*
+!.env.example
+*.key
+# Large media: hosted externally and linked from the README
+*.mp4
+*.mov
+*.mp3
+*.wav
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# OS
+.DS_Store
+Thumbs.db

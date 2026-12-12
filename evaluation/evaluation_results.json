@@ -1,0 +1,204 @@
+{
+  "data": {
+    "rows_in_csv_loaded": 44424,
+    "rows_used": 41491,
+    "train": 33192,
+    "test": 8299,
+    "classes": {
+      "articleType": 72,
+      "baseColour": 39,
+      "usage": 7
+    }
+  },
+  "tasks": {
+    "category": {
+      "majority_label": "Tshirts",
+      "majority": {
+        "accuracy": 0.1703,
+        "macro_f1": 0.004
+      },
+      "keyword_rules": {
+        "accuracy": 0.4843,
+        "macro_f1": 0.5557
+      },
+      "ml_tagger": {
+        "accuracy": 0.9752,
+        "macro_f1": 0.9677
+      },
+      "ml_tagger_unseen_titles_only": {
+        "accuracy": 0.9679,
+        "macro_f1": 0.9618,
+        "share_of_test": 0.5856
+      },
+      "human_review_at_0.80": {
+        "auto_accepted_share": 0.95,
+        "accuracy_auto_accepted": 0.9906,
+        "accuracy_sent_to_human": 0.6819
+      },
+      "example_errors": [
+        [
+          "Catwalk Women Fashion Cut-Out Pink Flats",
+          "Flats",
+          "Heels"
+        ],
+        [
+          "Portia Women Silver Flats",
+          "Flats",
+          "Heels"
+        ],
+        [
+          "ADIDAS Women Purple Top",
+          "Tshirts",
+          "Tops"
+        ],
+        [
+          "HM Women Blue Sandals",
+          "Heels",
+          "Flats"
+        ],
+        [
+          "Tribord To 100 Basic Lady Ss11",
+          "Sports Shoes",
+          "Flip Flops"
+        ],
+        [
+          "Gini and Jony Kids Boys Printed Green Tshirts",
+          "Shirts",
+          "Tshirts"
+        ]
+      ]
+    },
+    "colour": {
+      "majority_label": "Black",
+      "majority": {
+        "accuracy": 0.2204,
+        "macro_f1": 0.0093
+      },
+      "keyword_rules": {
+        "accuracy": 0.8856,
+        "macro_f1": 0.8408
+      },
+      "ml_tagger": {
+        "accuracy": 0.926,
+        "macro_f1": 0.8648
+      },
+      "ml_tagger_unseen_titles_only": {
+        "accuracy": 0.9107,
+        "macro_f1": 0.8416,
+        "share_of_test": 0.5856
+      },
+      "human_review_at_0.80": {
+        "auto_accepted_share": 0.8879,
+        "accuracy_auto_accepted": 0.9738,
+        "accuracy_sent_to_human": 0.5473
+      },
+      "example_errors": [
+        [
+          "Nike Men Deep Red White Sports Shoes",
+          "White",
+          "Red"
+        ],
+        [
+          "Puma Unisex Scuba Black Green Floater",
+          "Green",
+          "Black"
+        ],
+        [
+          "Shree Women Blue Printed Kurta",
+          "Purple",
+          "Blue"
+        ],
+        [
+          "Portia Women Silver Flats",
+          "Brown",
+          "Silver"
+        ],
+        [
+          "Enamor Camelia Coloured Reveal Bra",
+          "Peach",
+          "Pink"
+        ],
+        [
+          "Nike Men Air Max Turbulence+ 18 Grey Sports Shoes",
+          "Blue",
+          "Grey"
+        ]
+      ]
+    },
+    "occasion": {
+      "majority_label": "Casual",
+      "majority": {
+        "accuracy": 0.7695,
+        "macro_f1": 0.1242
+      },
+      "keyword_rules": {
+        "accuracy": 0.8142,
+        "macro_f1": 0.2875
+      },
+      "ml_tagger": {
+        "accuracy": 0.9507,
+        "macro_f1": 0.6403
+      },
+      "ml_tagger_unseen_titles_only": {
+        "accuracy": 0.9424,
+        "macro_f1": 0.6526,
+        "share_of_test": 0.5856
+      },
+      "human_review_at_0.80": {
+        "auto_accepted_share": 0.9122,
+        "accuracy_auto_accepted": 0.9804,
+        "accuracy_sent_to_human": 0.642
+      },
+      "per_class_f1": {
+        "Casual": 0.969,
+        "Ethnic": 0.971,
+        "Formal": 0.853,
+        "Party": 0.0,
+        "Smart Casual": 0.267,
+        "Sports": 0.851,
+        "Travel": 0.571
+      },
+      "test_class_counts": {
+        "Casual": 6386,
+        "Sports": 799,
+        "Ethnic": 652,
+        "Formal": 443,
+        "Smart Casual": 11,
+        "Party": 4,
+        "Travel": 4
+      },
+      "example_errors": [
+        [
+          "Nike Men As Sport Mascot Blue T-Shirts",
+          "Casual",
+          "Sports"
+        ],
+        [
+          "Scullers Women Solid Purple Leggings",
+          "Ethnic",
+          "Casual"
+        ],
+        [
+          "Clarks Men Black Leather Loafers",
+          "Smart Casual",
+          "Casual"
+        ],
+        [
+          "Nike Mens Polo Black T-shirt",
+          "Casual",
+          "Sports"
+        ],
+        [
+          "Arrow Woman Ariella White Shirt",
+          "Formal",
+          "Casual"
+        ],
+        [
+          "Park Avenue Men Grey Tie",
+          "Casual",
+          "Formal"
+        ]
+      ]
+    }
+  }
+}
