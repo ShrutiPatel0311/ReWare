@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **Source** | Param Aggarwal, *Fashion Product Images (Small)*, Kaggle: https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small |
-| **License** | MIT, as listed for this dataset on Kaggle. Redistribution with attribution is allowed. |
+| **License** | MIT, as listed for this dataset in public dataset catalogs (e.g. [Innovatiana](https://www.innovatiana.com/en/datasets/fashion-product-images-small)). MIT allows redistribution with attribution. |
 | **What's included here** | Only the metadata file `styles.csv` (4.1 MB). The product images (`images/<id>.jpg`) are **not** included; download them from Kaggle if needed. |
 | **Real or synthetic** | Real, public data. It contains no personal or confidential information (product listings only). |
 | **Downloaded** | 2026-11-20 |

@@ -158,7 +158,7 @@ It prints the results and writes `evaluation_results.json` (takes about 1.5 minu
 | | |
 |---|---|
 | **Dataset** | *Fashion Product Images (Small)* by Param Aggarwal, Kaggle [[1]](#10-sources-and-citations) |
-| **License** | MIT (as listed on Kaggle) |
+| **License** | MIT, as listed for this dataset in public dataset catalogs (e.g. [Innovatiana](https://www.innovatiana.com/en/datasets/fashion-product-images-small)) |
 | **File in this repo** | [`data/styles.csv`](data/styles.csv): product metadata only (44,446 rows, 4.1 MB). Images are not included. |
 | **Private or confidential?** | No. Public product listings, with no personal data. No synthetic data was needed. |
 
@@ -315,7 +315,7 @@ No API keys, credentials or personal data are committed. `.gitignore` excludes `
 
 **Data**
 
-1. Aggarwal, P. *Fashion Product Images (Small)*. Kaggle. MIT License. https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small
+1. Aggarwal, P. *Fashion Product Images (Small)*. Kaggle (MIT License). https://www.kaggle.com/datasets/paramaggarwal/fashion-product-images-small
 
 **Problem statistics**
 
