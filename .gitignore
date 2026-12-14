@@ -3,11 +3,12 @@
 .env.*
 !.env.example
 *.key
-# Large media: hosted externally and linked from the README
+# Large media (except the submission videos in media/)
 *.mp4
 *.mov
 *.mp3
 *.wav
+!media/*.mp4
 # Python
 __pycache__/
 *.pyc

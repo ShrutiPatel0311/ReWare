@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| 🎬 **Demo: final presentation video (9:20)** | **TODO: [Watch on YouTube / Google Drive](https://PASTE-LINK-HERE)** |
-| 📣 **Promo video for a non-technical audience (4:53, optional)** | **TODO: [Watch on YouTube / Google Drive](https://PASTE-LINK-HERE)** |
+| 🎬 **Demo: final presentation video (9:20)** | **[▶ Watch / download](media/ReWear_Final_Presentation_Video.mp4)** ([direct MP4](https://github.com/ShrutiPatel0311/ReWare/raw/main/media/ReWear_Final_Presentation_Video.mp4)) |
+| 📣 **Promo video for a non-technical audience (4:53, optional)** | **[▶ Watch / download](media/ReWear_Promo_Video.mp4)** ([direct MP4](https://github.com/ShrutiPatel0311/ReWare/raw/main/media/ReWear_Promo_Video.mp4)) |
 | 📊 **Slides** | [`docs/presentation/ReWear_Final_Presentation.pptx`](docs/presentation/ReWear_Final_Presentation.pptx) |
 | 🧪 **Evaluation** | [`evaluation/`](evaluation/) (code + results, reproducible in about 2 minutes) |
 
@@ -233,11 +233,11 @@ Full output: [`evaluation/evaluation_results.json`](evaluation/evaluation_result
 
 ## 6. Demo and promo videos
 
-- 🎬 **Demo: final presentation (9:20)**: **TODO: [link](https://PASTE-LINK-HERE)**. Covers the problem, a live walkthrough of the app, the architecture, the agentic workflow, evaluation results, business recommendations and lessons learned. Narrated with an AI text-to-speech voice (see [Section 8](#8-ai-tools-we-used)).
-- 📣 **Promo (4:53)**: **TODO: [link](https://PASTE-LINK-HERE)**. A short launch video that explains ReWear to a non-technical audience. It was produced for Update 2, so it shows the Update 2 version of the app.
+- 🎬 **Demo: final presentation (9:20)**: [`media/ReWear_Final_Presentation_Video.mp4`](media/ReWear_Final_Presentation_Video.mp4) ([direct MP4](https://github.com/ShrutiPatel0311/ReWare/raw/main/media/ReWear_Final_Presentation_Video.mp4)). Covers the problem, a live walkthrough of the app, the architecture, the agentic workflow, evaluation results, business recommendations and lessons learned. Narrated with an AI text-to-speech voice (see [Section 8](#8-ai-tools-we-used)).
+- 📣 **Promo (4:53)**: [`media/ReWear_Promo_Video.mp4`](media/ReWear_Promo_Video.mp4) ([direct MP4](https://github.com/ShrutiPatel0311/ReWare/raw/main/media/ReWear_Promo_Video.mp4)). A short launch video that explains ReWear to a non-technical audience. It was produced for Update 2, so it shows the Update 2 version of the app.
 - 📊 **Slides**: [`docs/presentation/ReWear_Final_Presentation.pptx`](docs/presentation/ReWear_Final_Presentation.pptx), with speaker notes on every slide.
 
-> The video files (104 MB and 52 MB) are hosted externally because GitHub rejects files over 100 MB and doesn't play videos inside a README.
+> Both videos are stored in [`media/`](media/). On the file page, click **View raw** (or use the direct MP4 link) to play or download. The demo video was re-encoded from 104 MB to fit GitHub's 100 MB file limit; content is unchanged.
 
 ## 7. Reflection
 
@@ -266,7 +266,9 @@ Full output: [`evaluation/evaluation_results.json`](evaluation/evaluation_result
 - **Handle class imbalance** (rebalancing or merging rare occasions) and tune the confidence threshold instead of picking 0.80.
 - **Track cost per listing** from the first live API call.
 
-<!-- TODO (Shruti/Manshi): personalise this section with a sentence or two in your own words, e.g. what each of you learned or found hardest. -->
+### In our own words
+
+The biggest lesson for us was that a prototype can look finished long before it has been measured. Our Update 1 app looked convincing, but none of its AI was real. Running a proper evaluation changed what we built. Once we saw that the tagger's unsure predictions were wrong a third to half of the time, human review stopped being an extra step and became the centre of ReWear. If we started again, we would write the test before designing the interface.
 
 ## 8. AI tools we used
 
@@ -307,9 +309,12 @@ AI tools were used throughout, as the course encourages. Every AI output was rev
 └── docs/
     ├── presentation/ReWear_Final_Presentation.pptx
     └── screenshots/              ← real captures of the app
+media/
+├── ReWear_Final_Presentation_Video.mp4  ← demo (9:20)
+└── ReWear_Promo_Video.mp4               ← promo (4:53)
 ```
 
-No API keys, credentials or personal data are committed. `.gitignore` excludes `.env` files and large video files.
+No API keys, credentials or personal data are committed. `.gitignore` excludes `.env` files.
 
 ## 10. Sources and citations
 
