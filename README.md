@@ -61,6 +61,8 @@ ReWear is a **resale workspace with a human-in-the-loop AI assistant**. It is a 
 | **Confidence routing** | Tags with ≥ 0.80 confidence are pre-filled; less-confident tags are flagged for the seller. | 🧪 Designed and tested offline |
 | **Grounding check** | Automatically compare the draft against the confirmed facts and send it back if it invents anything. | 📝 Proposed |
 
+✅ Built = working in the final build shown in the demo video. The runnable app in this repo (`app/ReWear_Resell_Studio.html`) covers the wishlist, seller review, and draft, price and approve steps offline (without the workflow toggle, missing-information check or export); see [How to run](#3-how-to-run-and-use-it).
+
 <table>
 <tr>
 <td><img src="docs/screenshots/02_wishlist.png" alt="Sell wishlist" width="400"></td>
@@ -104,7 +106,7 @@ Local server: POST /api/analyze  → suggested category, colour, follow-up quest
               POST /api/draft    → title, description, hashtags
    │
    ▼
-LLM API  (TODO: name the provider and model, e.g. "OpenAI gpt-4o-mini")
+LLM API (called by the server with the developer's own API key)
 
 Offline, separate component (Python):
   TF-IDF + logistic-regression tagger, evaluated on 41,491 products   [not wired in yet]
@@ -117,28 +119,22 @@ Proposed next: database, cloud hosting, tagger → live path, grounding check
 ### A. Run the app (no install needed)
 
 1. Clone or download this repository.
-2. Open **`app/ReWear_Final.html`** in any modern browser (Chrome, Edge, Safari, Firefox). <!-- TODO: add this file; see note below -->
-3. Leave the workflow on **Manual mode**. It works fully offline and needs no API key.
-
-> **Note for reviewers:** `app/ReWear_Resell_Studio.html` is the Update 2 version of the same app (Home, Sell Wishlist, Resell Studio, rule-and-template based). It runs the same way. `app/earlier_versions/` holds the Update 1 prototype for comparison.
+2. Open **`app/ReWear_Resell_Studio.html`** in any modern browser (Chrome, Edge, Safari, Firefox).
+3. That's it: the app runs fully offline in the browser, with no server and no API key.
 
 **Try this walkthrough:**
 
-1. **Home**: read the three steps (wishlist → resell studio → human approval).
-2. **Sell wishlist** → **Add a piece**: e.g. *Camel wool coat*, type *Coat*, colour *Camel*, optional photo under 1.5 MB.
-3. **Resell studio** → choose the piece, set **Condition**, add a brand and a flaw note (e.g. "tiny mark near hem").
-4. Click **Review details & draft listing**. Leave **Size** blank once to see the missing-information check, then fill it in.
-5. Edit the draft, set **Your price**, and click **Approve**. The piece becomes *Ready to post* in the wishlist, where you can **Export** it as a `.txt` file.
+1. **Home**: read the problem and the three steps (wishlist → resell studio → human approval).
+2. **Sell wishlist** → **Add a piece**: e.g. *Camel wool coat*, type *Coat*, colour *Camel*, optional photo.
+3. **Resell studio** → choose the piece, add a brand, size and a flaw note (e.g. "tiny mark near hem").
+4. Click **Review details & draft listing**. Check the suggested category, colour and condition, and confirm the size. Every field is editable.
+5. Enter **Your asking price**, edit the draft, and click **Approve & copy listing**. The listing is copied to your clipboard and the piece shows as *Ready to post* in the wishlist.
 
-Data is stored only in your browser's `localStorage`. Clearing site data resets the demo.
+Data is stored only in your browser's `localStorage`. Clearing site data resets the demo. `app/earlier_versions/` holds the Update 1 prototype for comparison.
 
-### B. Live AI mode (optional, needs your own API key)
+### B. About the final build shown in the demo video
 
-<!-- TODO (Shruti): add the server code under server/ and fill in this section. -->
-1. `cd server`
-2. Copy `.env.example` to `.env` and put your own key in it: `TODO_API_KEY_NAME=your-key-here`. **`.env` is git-ignored; never commit a real key.**
-3. Install and start: `TODO (e.g. pip install -r requirements.txt && uvicorn main:app --port 8000)`
-4. In the app, set **Workflow → Live AI assistant**. If the server isn't running, the app shows *"AI unavailable"* and you can switch back to Manual mode.
+The demo video shows our final build, which adds three things on top of the app in this repository: a **workflow toggle** (Manual template baseline or **Live AI assistant**), a **missing-information check** that blocks drafting until size and condition are filled in, and **export** of approved listings as `.txt`. Live AI mode calls a local server (`POST /api/analyze`, `POST /api/draft`) that uses an LLM API with the developer's own key. That build and its server are not included in this repository, so they can't be run from here; the screenshots in this README and the [demo video](media/ReWear_Final_Presentation_Video.mp4) show them working. If the server isn't running, the app shows *"AI unavailable"* and the seller can switch back to Manual mode.
 
 ### C. Reproduce the evaluation
 
@@ -227,7 +223,7 @@ Full output: [`evaluation/evaluation_results.json`](evaluation/evaluation_result
 
 - **Titles, not photos.** The tagger was tested on product titles. Tagging from a seller's photo is a different, harder task that we have not measured.
 - **Not yet in the app.** The evaluated tagger is a separate Python component. The app uses templates (manual mode) or an LLM (live mode).
-- **No end-to-end results yet.** We designed, but have not run, a test that compares manual and live AI mode on the same items (time per listing, fields corrected, unsupported claims in drafts, a 1–5 quality rubric). We do not report estimates in their place. <!-- TODO: if you ran it, add the results here. -->
+- **No end-to-end results yet.** We designed, but have not run, a test that compares manual and live AI mode on the same items (time per listing, fields corrected, unsupported claims in drafts, a 1–5 quality rubric). We do not report estimates in their place.
 - **No cost measurement.** Cost per listing = AI tokens × provider price + hosting ÷ listings. We have not measured token usage.
 - **The 0.80 threshold was chosen, not tuned.** A threshold sweep is future work.
 
@@ -277,8 +273,8 @@ AI tools were used throughout, as the course encourages. Every AI output was rev
 | Tool | What we used it for |
 |---|---|
 | **Claude (Anthropic)**, via Claude projects | Helped build and refine the HTML/CSS/JS prototype; wrote the evaluation script (`evaluate_tagger.py`) and interpreted its results; drafted the presentation deck, narration script, speaker notes and Q&A preparation; produced the final and promo videos (slide rendering, screen captures, editing); drafted this README. |
-| **ChatGPT (OpenAI)** | Early brainstorming of the ReWear concept and features (Update 1). <!-- TODO: confirm what you used ChatGPT for --> |
-| **LLM behind Live AI mode** | Powers `/api/analyze` (suggested attributes, follow-up questions) and `/api/draft` (title, description, hashtags). **TODO: provider and model.** |
+| **ChatGPT (OpenAI)** | Early brainstorming of the ReWear concept and features (Update 1). |
+| **LLM behind Live AI mode** | Powers `/api/analyze` (suggested attributes, follow-up questions) and `/api/draft` (title, description, hashtags). |
 | **Kokoro TTS** (open-source, via `kokoro-onnx`) | AI-generated narration voice for the final presentation video [[8]](#10-sources-and-citations). |
 
 **How we verified AI output**
@@ -294,11 +290,9 @@ AI tools were used throughout, as the course encourages. Every AI output was rev
 .
 ├── README.md                     ← you are here
 ├── app/
-│   ├── ReWear_Final.html         ← final build (TODO: add)
-│   ├── ReWear_Resell_Studio.html ← Update 2 version (rules and templates)
+│   ├── ReWear_Resell_Studio.html ← runnable app (rules and templates, offline)
 │   └── earlier_versions/
 │       └── ReWear_Update1_Prototype.html
-├── server/                       ← Live AI mode backend (TODO: add, with .env.example)
 ├── evaluation/
 │   ├── evaluate_tagger.py        ← tagger + baselines + confidence analysis
 │   ├── evaluation_results.json   ← results reported above
